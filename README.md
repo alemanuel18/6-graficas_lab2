@@ -13,6 +13,8 @@ caótica y persistente.
 
 ![Compilación y ejecución de Nave Cometa](demo.gif)
 
+![Compilación y ejecución de Nave Cometa](demo2.gif)
+
 ## Características
 
 - Autómata celular completo con reglas **B3/S23**.
