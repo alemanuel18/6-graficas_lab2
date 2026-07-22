@@ -1,16 +1,15 @@
 mod framebuffer;
 mod line;
+mod render;
 
 use framebuffer::Framebuffer;
-use line::line;
 use raylib::prelude::*;
+use render::render;
+use std::{thread, time::Duration};
 
 fn main() {
     let window_width = 800;
     let window_height = 600;
-
-    let framebuffer_width = 800;
-    let framebuffer_height = 600;
 
     let (mut window, raylib_thread) = raylib::init()
         .size(window_width, window_height)
@@ -18,26 +17,26 @@ fn main() {
         .log_level(TraceLogLevel::LOG_WARNING)
         .build();
 
-    let mut framebuffer = Framebuffer::new(framebuffer_width, framebuffer_height);
+    let mut framebuffer = Framebuffer::new(window_width, window_height);
 
     framebuffer.set_background_color(Color::new(50, 50, 100, 255));
-    framebuffer.clear();
 
-    framebuffer.set_current_color(Color::GREEN);
-    line(
-        &mut framebuffer,
-        Vector2::new(50.0, 50.0),
-        Vector2::new(350.0, 350.0),
-    );
-
-    framebuffer.set_current_color(Color::RED);
-    line(
-        &mut framebuffer,
-        Vector2::new(350.0, 50.0),
-        Vector2::new(50.0, 350.0),
-    );
+    let mut translate_x = 0.0;
+    let mut translate_y = 0.0;
 
     while !window.window_should_close() {
+        translate_x += 1.0;
+        translate_y += 1.0;
+
+        // 1. clear framebuffer
+        framebuffer.clear();
+
+        // 2. draw in the screen
+        render(&mut framebuffer, translate_x, translate_y);
+
+        // 3. swap buffers
         framebuffer.swap_buffers(&mut window, &raylib_thread);
+
+        thread::sleep(Duration::from_millis(16));
     }
 }
